@@ -2234,6 +2234,56 @@
     z-index: 0;
     opacity: 0.34;
   }
+
+  /* =========================================================
+     DARK MODE THEME (White <-> Black, Red Preserved)
+  ========================================================= */
+  html[data-theme="dark"] {
+    --paper: #0c0c0d;
+    --paper-deep: #141416;
+    --ink: #f3f1ec;
+    --ink-soft: #d4d1ca;
+    --muted: #9e9ca4;
+    --white: #141416;
+    --grid-line: rgba(243, 241, 236, 0.068);
+    --border: rgba(243, 241, 236, 0.16);
+    --border-strong: rgba(243, 241, 236, 0.85);
+    --shadow-hard: 6px 6px 0 rgba(243, 241, 236, 0.85);
+  }
+  html[data-theme="dark"] .nav-wrap.scrolled {
+    background: rgba(12, 12, 13, 0.88);
+  }
+  html[data-theme="dark"] .hero-watermark,
+  html[data-theme="dark"] .hero-watermark-name {
+    -webkit-text-stroke-color: rgba(243, 241, 236, 0.14);
+  }
+  html[data-theme="dark"] .hero-signature {
+    text-shadow: 0 2px 0 rgba(12, 12, 13, 0.9), 0 0 18px rgba(12, 12, 13, 0.85);
+  }
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .theme-toggle-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: transform 0.2s var(--ease), background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .theme-toggle-btn:hover {
+    background: var(--red);
+    border-color: var(--red);
+    color: #ffffff;
+    transform: translateY(-2px);
+  }
 </style>
 </head>
 <body>
@@ -2255,10 +2305,13 @@
       <a href="#achievements">Achievements</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a href="#contact" class="btn-pill magnetic">Let's Talk ↗</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="nav-actions">
+      <button type="button" class="theme-toggle-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+      <a href="#contact" class="btn-pill magnetic">Let's Talk ↗</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -3546,13 +3599,38 @@ document.getElementById('projModal').addEventListener('click', e => {
   function updateScrollState() {
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     scrollProgress = window.scrollY / maxScroll;
-    if (contactEl) {
+    const isDarkTheme = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (isDarkTheme) {
+      darkMixTarget = 1.0;
+    } else if (contactEl) {
       const r = contactEl.getBoundingClientRect();
       darkMixTarget = r.top < window.innerHeight * 0.6 ? 1.0 : 0.0;
     }
   }
   window.addEventListener('scroll', updateScrollState, { passive: true });
   updateScrollState();
+
+  // Dark mode toggle
+  const themeToggle = document.getElementById('themeToggle');
+  function applyTheme(theme) {
+    if (theme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      if (themeToggle) { themeToggle.textContent = '☀️'; themeToggle.setAttribute('aria-label', 'Switch to light mode'); }
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+      if (themeToggle) { themeToggle.textContent = '🌙'; themeToggle.setAttribute('aria-label', 'Switch to dark mode'); }
+    }
+    updateScrollState();
+  }
+  const savedTheme = localStorage.getItem('portfolio_theme') || 'light';
+  applyTheme(savedTheme);
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('portfolio_theme', next);
+      applyTheme(next);
+    });
+  }
 
   window.addEventListener('resize', () => {
     renderer.setSize(window.innerWidth, window.innerHeight, false);
