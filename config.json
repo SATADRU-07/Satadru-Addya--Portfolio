@@ -1,0 +1,50 @@
+{
+  "profile": {
+    "name": "Satadru",
+    "lastName": "Addya",
+    "role": "B.Tech CSE AIML Student • Developer • Builder",
+    "bio": "Building fast, high-performance web applications, resilient distributed systems, and cinematic digital experiences.",
+    "email": "satadrusleeps@gmail.com",
+    "location": "Kolkata, India",
+    "responseRate": "Within 24 hours",
+    "availableForRoles": true
+  },
+  "socialLinks": {
+    "github": "https://github.com/SATADRU-07",
+    "linkedin": "https://www.linkedin.com/in/satadru-addya-24590a2a7/",
+    "instagram": "https://www.instagram.com/rizzz_fuxks/?hl=en",
+    "email": "satadrusleeps@gmail.com"
+  },
+  "projects": [
+    {
+      "name": "OmniStream Studio",
+      "category": "Full-Stack System",
+      "tag": "Full-Stack",
+      "status": "Live",
+      "desc": "Real-time collaborative workspace featuring WebSocket bidirectional sync, generative canvas workflows, and zero-latency state distribution.",
+      "tech": ["TypeScript", "Next.js", "WebSockets", "Redis", "Tailwind"],
+      "github": "https://github.com/your-username/omnistream-studio",
+      "demo": "https://omnistream.example.com"
+    },
+    {
+      "name": "Vortex Shader Engine",
+      "category": "Real-Time Interface",
+      "tag": "Frontend",
+      "status": "Active",
+      "desc": "GPU-accelerated procedural shader sandbox and physics renderer built with WebGL 2.0, Web Audio API, and custom GLSL pipeline.",
+      "tech": ["WebGL", "Three.js", "GLSL", "Web Audio"],
+      "github": "https://github.com/your-username/vortex-shader-engine",
+      "demo": "https://vortex.example.com"
+    },
+    {
+      "name": "HyperKV Distributed Store",
+      "category": "Distributed Tool",
+      "tag": "Backend",
+      "status": "Shipped",
+      "desc": "High-throughput, Raft-consensus key-value store with sub-millisecond tail latencies, automated failover, and gRPC endpoints.",
+      "tech": ["Go", "Raft", "gRPC", "Docker", "Prometheus"],
+      "github": "https://github.com/your-username/hyperkv-store",
+      "demo": "https://hyperkv.example.com"
+    }
+  ]
+}
