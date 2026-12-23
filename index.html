@@ -2260,6 +2260,32 @@
   html[data-theme="dark"] .hero-signature {
     text-shadow: 0 2px 0 rgba(12, 12, 13, 0.9), 0 0 18px rgba(12, 12, 13, 0.85);
   }
+  html[data-theme="dark"] .about-canvas-label {
+    background: rgba(12, 12, 13, 0.88);
+    color: #f3f1ec;
+  }
+  html[data-theme="dark"] .cube-stage {
+    background: #0c0c0d;
+    border-color: #f3f1ec;
+  }
+  html[data-theme="dark"] .cflow-card {
+    color: #ffffff;
+  }
+  html[data-theme="dark"] .cert-view-btn {
+    color: #f3f1ec;
+  }
+  html[data-theme="dark"] .contact-band {
+    background: #0c0c0d;
+    color: #ffffff;
+  }
+  html[data-theme="dark"] .contact-band .social-icon-btn {
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.45) !important;
+  }
+  html[data-theme="dark"] .footer-bar {
+    color: rgba(255, 255, 255, 0.72);
+    background: transparent;
+  }
   .nav-actions {
     display: flex;
     align-items: center;
@@ -3397,10 +3423,13 @@ function initThreeScenes() {
     renderer.setSize(aboutWrap.clientWidth || 320, aboutWrap.clientHeight || 320);
     aboutWrap.appendChild(renderer.domElement);
 
+    const icoMat = new THREE.LineBasicMaterial({ color: 0x0c0c0d, transparent: true, opacity: 0.78 });
     const ico = new THREE.LineSegments(
       new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(1.1, 1)),
-      new THREE.LineBasicMaterial({ color: 0x0c0c0d, transparent: true, opacity: 0.78 })
+      icoMat
     );
+    window.__aboutIcoMat = icoMat;
+    if (document.documentElement.getAttribute('data-theme') === 'dark') icoMat.color.setHex(0xf3f1ec);
     const inner = new THREE.Mesh(
       new THREE.OctahedronGeometry(0.52, 0),
       new THREE.MeshBasicMaterial({ color: 0xdc1e2a, wireframe: true })
@@ -3616,9 +3645,11 @@ document.getElementById('projModal').addEventListener('click', e => {
     if (theme === 'dark') {
       document.documentElement.setAttribute('data-theme', 'dark');
       if (themeToggle) { themeToggle.textContent = '☀️'; themeToggle.setAttribute('aria-label', 'Switch to light mode'); }
+      if (window.__aboutIcoMat) window.__aboutIcoMat.color.setHex(0xf3f1ec);
     } else {
       document.documentElement.removeAttribute('data-theme');
       if (themeToggle) { themeToggle.textContent = '🌙'; themeToggle.setAttribute('aria-label', 'Switch to dark mode'); }
+      if (window.__aboutIcoMat) window.__aboutIcoMat.color.setHex(0x0c0c0d);
     }
     updateScrollState();
   }
