@@ -2834,8 +2834,8 @@ const PROJECTS_DATA = [
     desc: "A smart, privacy-first gallery cleaner that helps you review, organize and remove unwanted photos and videos with simple swipes.",
     tech: ["Flutter", "Dart", "Android", "On-Device"],
     cover: "assets/projects/swipeclean/cover.jpg",
+    coverContain: true,
     screenshots: [
-      { src: "assets/projects/swipeclean/cover.jpg", label: "Home / Storage Overview" },
       { src: "assets/projects/swipeclean/shot-clean.jpg", label: "Quick Clean & Categories" },
       { src: "assets/projects/swipeclean/shot-analytics.jpg", label: "Gallery Insights & Analytics" },
       { src: "assets/projects/swipeclean/shot-history.jpg", label: "Deletion History" },
@@ -3100,7 +3100,7 @@ function renderProjects(tag) {
   activeIdx = 0;
   projectsGrid.innerHTML = currentList.map((p, i) => `
     <article class="cflow-card" data-cidx="${i}">
-      <div class="cflow-preview" data-num="0${i+1}" ${p.cover ? `style="background:url('${p.cover}') center/cover no-repeat;"` : ''}>
+      <div class="cflow-preview" data-num="0${i+1}" ${p.cover ? `style="background:#0b0c10 url('${p.cover}') center/${p.coverContain ? 'contain' : 'cover'} no-repeat;"` : ''}>
         ${p.cover ? `<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,12,13,0.45) 0%,rgba(12,12,13,0.18) 55%,rgba(12,12,13,0.72) 100%);pointer-events:none;"></div>` : ''}
         <div class="cflow-top-bar">
           <span class="cflow-pill"><span class="dot"></span>${p.category}</span>
