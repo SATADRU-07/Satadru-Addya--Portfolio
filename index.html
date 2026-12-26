@@ -2835,7 +2835,9 @@ const PROJECTS_DATA = [
     tech: ["Flutter", "Dart", "Android", "On-Device"],
     cover: "assets/projects/swipeclean/cover.jpg",
     coverContain: false,
+    screenshotsContain: true,
     screenshots: [
+      { src: "assets/projects/swipeclean/shot-home.jpg", label: "Home / Storage Overview" },
       { src: "assets/projects/swipeclean/shot-clean.jpg", label: "Quick Clean & Categories" },
       { src: "assets/projects/swipeclean/shot-analytics.jpg", label: "Gallery Insights & Analytics" },
       { src: "assets/projects/swipeclean/shot-history.jpg", label: "Deletion History" },
@@ -3065,9 +3067,10 @@ function openProjectModal(p) {
   const shotsWrap = m.querySelector('.proj-modal-shots');
   if (shotsWrap) {
     if (p.screenshots && p.screenshots.length) {
+      shotsWrap.style.gridTemplateColumns = p.screenshotsContain ? 'repeat(auto-fit, minmax(180px, 1fr))' : '';
       shotsWrap.innerHTML = p.screenshots.map(s => `
-        <figure style="margin:0;border:2px solid var(--ink);overflow:hidden;background:#0c0c0d;">
-          <img src="${s.src}" alt="${p.name} — ${s.label}" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;" loading="lazy" />
+        <figure style="margin:0;border:2px solid var(--ink);overflow:hidden;background:#0c0c0d;display:flex;flex-direction:column;">
+          <img src="${s.src}" alt="${p.name} — ${s.label}" style="width:100%;${p.screenshotsContain ? 'height:auto;max-height:420px;object-fit:contain;background:#0c0c0d;' : 'aspect-ratio:16/9;object-fit:cover;'}display:block;" loading="lazy" />
           <figcaption style="font-family:var(--font-mono);font-size:10px;font-weight:700;padding:6px 8px;background:var(--white);color:var(--ink);border-top:1.5px solid var(--ink);letter-spacing:0.08em;text-transform:uppercase;">${s.label}</figcaption>
         </figure>
       `).join('');
